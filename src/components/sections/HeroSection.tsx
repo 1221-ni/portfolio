@@ -30,7 +30,7 @@ export function HeroSection() {
             </p>
 
             <div className="flex flex-wrap gap-3">
-              <a href="/resume.pdf" download>
+              <a href="/portfolio/resume.pdf" download>
                 <Button size="lg" className="rounded-md gap-2">
                   <Download className="h-4 w-4" />
                   {t.hero.downloadResume}
@@ -64,7 +64,7 @@ export function HeroSection() {
             <div className="relative">
               <div className="w-60 h-60 sm:w-72 sm:h-72 overflow-hidden border-2 border-border">
                 <img
-                  src="/images/avatar.jpg"
+                  src="/portfolio/images/avatar.jpg"
                   alt={t.hero.name}
                   className="w-full h-full object-cover grayscale-[20%]"
                   width="288"

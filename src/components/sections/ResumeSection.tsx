@@ -47,7 +47,7 @@ export function ResumeSection() {
           <div className="flex items-end justify-between mb-10">
             <h2 className="text-3xl font-bold">{t.resume.title}</h2>
             <a
-              href="/resume.pdf"
+              href="/portfolio/resume.pdf"
               download
               className="flex items-center gap-1.5 text-sm text-primary hover:underline"
             >
