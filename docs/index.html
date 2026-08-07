@@ -1,18 +1,419 @@
-<!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/portfolio/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="刘佳音 — 物联网工程应届生，AI 应用开发者。个人资历与项目展示。" />
-    <meta property="og:title" content="刘佳音 — 个人履历" />
-    <meta property="og:description" content="物联网工程应届生，从 0 到 1 的构建者，热爱技术创新，专注 AI 应用开发。" />
-    <meta property="og:image" content="/portfolio/images/avatar.jpg" />
-    <title>刘佳音 — 个人履历 | Liu Jiayin — Portfolio</title>
-    <script type="module" crossorigin src="/portfolio/assets/index-bX70AOlA.js"></script>
-    <link rel="stylesheet" crossorigin href="/portfolio/assets/index-BexBz1-k.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>刘佳音 — 个人作品集 Portfolio</title>
+  <meta name="description" content="刘佳音（Claire），郑州大学物联网工程专业大四应届生。AI 智能体开发 & 全栈项目经验。RAG + Agent + FastAPI + React。">
+  <meta property="og:title" content="刘佳音 — 个人作品集">
+  <meta property="og:description" content="AI 智能体开发 | 从 0 到 1 完整项目经验 | 郑州大学">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>⚡</text></svg>">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Cursor Glow (dark mode only) -->
+<div class="cursor-glow" aria-hidden="true"></div>
+
+<!-- 3D Cube Scene -->
+<div id="scene" aria-hidden="true">
+  <div id="cube">
+    <div class="face" data-face="top" data-i="0"><span class="face-ph">nice</span></div>
+    <div class="face" data-face="front" data-i="1"><span class="face-ph">to</span></div>
+    <div class="face" data-face="right" data-i="2"><span class="face-ph">meet</span></div>
+    <div class="face" data-face="back" data-i="3"><span class="face-ph">you</span></div>
+    <div class="face" data-face="left" data-i="4">
+      <span class="face-ph">AI</span>
+      <div class="face-stack">
+        <img src="images/cert-mechanical.jpg" alt="创新大赛证书" class="polaroid" style="--rot: -5deg; --x: 8%; --y: 4%;">
+        <img src="images/cert-network.jpg" alt="计算机设计大赛证书" class="polaroid" style="--rot: 6deg; --x: 18%; --y: 10%;">
+      </div>
+    </div>
+    <div class="face" data-face="bottom" data-i="5"><span class="face-ph"></span></div>
+  </div>
+</div>
+
+<!-- HUD: Progress + Scene Name -->
+<div id="hud">
+  <div id="hud_pct">000%</div>
+  <div class="progress-bar">
+    <div class="progress-fill" id="prog_fill"></div>
+  </div>
+  <div class="scene-label" id="scene_name">CLAIRE</div>
+</div>
+
+<!-- Theme Toggle -->
+<button id="theme_toggle" aria-label="切换亮色/暗色模式">
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+  </svg>
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+  </svg>
+</button>
+
+<!-- Scene Navigation Dots -->
+<div id="scene_strip">
+  <a href="#s0" class="scene-dot active" aria-label="导航到首页"></a>
+  <a href="#s1" class="scene-dot" aria-label="导航到技能"></a>
+  <a href="#s2" class="scene-dot" aria-label="导航到项目一"></a>
+  <a href="#s3" class="scene-dot" aria-label="导航到项目二"></a>
+  <a href="#s4" class="scene-dot" aria-label="导航到经历"></a>
+  <a href="#s5" class="scene-dot" aria-label="导航到联系"></a>
+</div>
+
+<!-- Face Caption -->
+<div id="face_caption" aria-hidden="true">
+  <div id="face_caption_num">01</div>
+  <div id="face_caption_name">CLAIRE</div>
+</div>
+
+<!-- Credit -->
+<div id="credit" aria-hidden="true">
+  <span>LIU JIAYIN · PORTFOLIO 2026</span>
+</div>
+
+<!-- ==================== SCROLL CONTAINER ==================== -->
+<div id="scroll_container">
+
+  <!-- ===== s0: HERO ===== -->
+  <section id="s0">
+    <!-- Personal Card: Uiverse profile card with original cartoon character -->
+    <div class="personal-card-wrapper">
+      <div class="personal-card">
+        <button class="pc-mail" aria-label="发送邮件" onclick="location.href='mailto:1842698693@qq.com'">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+        </button>
+        <div class="pc-profile-pic">
+          <img src="images/cartoon-avatar.svg" alt="Cartoon Character" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="pc-bottom">
+          <div class="pc-content">
+            <span class="pc-name">刘佳音</span>
+            <span class="pc-title">物联网工程 · 郑州大学（211）</span>
+            <span class="pc-tagline">AI 智能体开发 · 从 0 到 1 项目落地</span>
+          </div>
+          <div class="pc-bottom-row">
+            <div class="pc-social-links">
+              <a href="https://github.com/1221-ni" target="_blank" rel="noopener" title="GitHub">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>
+              </a>
+              <a href="mailto:1842698693@qq.com" title="邮箱">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </a>
+            </div>
+            <a href="resume.pdf" class="pc-download-btn" download>下载简历</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Text Card (right aligned, beside personal card) -->
+    <div class="text-card right" style="margin-inline-start: auto;">
+      <div class="h-line"></div>
+      <div class="tag">2027 届应届生 · 求职中</div>
+      <h2>BUILD<br>WITH<br>AI</h2>
+      <p class="body-text">
+        从 RAG 文档问答到 Agent 自主决策，从 0 行代码到一个完整的智能体平台。
+        独立完成需求分析、架构设计、编码实现、评估验证、部署交付全流程。
+        我用项目证明：不只是会用 AI，而是能<strong>让 AI 真正解决问题</strong>。
+      </p>
+      <div class="contact-mini">
+        <span class="contact-mini__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          1842698693@qq.com
+        </span>
+        <span class="contact-mini__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          15538078258
+        </span>
+      </div>
+      <div class="cta-row">
+        <a class="cta-back" href="resume.pdf" download>
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 1v8M2 6l4 4 4-4"/></svg>
+          Download CV
+        </a>
+        <a class="cta" href="#s2">
+          View Projects
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h10M6 1l5 5-5 5"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== s1: SKILLS ===== -->
+  <section id="s1">
+    <div class="text-card">
+      <div class="h-line"></div>
+      <div class="tag">01 — Tech Stack</div>
+      <h2>WHAT<br>I<br>BUILD</h2>
+      <p class="body-text">
+        精通 Python 全栈开发，专注 LLM 应用层技术栈。
+        具备独立从需求分析到项目交付的完整能力链。
+      </p>
+      <!-- Skill Checklist (adapted from Uiverse cairn-checks) -->
+      <div class="skill-checklist">
+        <label class="cairn-check">
+          <input type="checkbox" checked disabled>
+          <span class="cairn-check__box"></span>
+          Python · LangChain · LangGraph
+        </label>
+        <label class="cairn-check">
+          <input type="checkbox" checked disabled>
+          <span class="cairn-check__box"></span>
+          RAG · Agent · Prompt 工程
+        </label>
+        <label class="cairn-check">
+          <input type="checkbox" checked disabled>
+          <span class="cairn-check__box"></span>
+          FastAPI · RESTful API · SSE
+        </label>
+        <label class="cairn-check">
+          <input type="checkbox" checked disabled>
+          <span class="cairn-check__box"></span>
+          BGE · Chroma · BM25 · Reranker
+        </label>
+        <label class="cairn-check">
+          <input type="checkbox" checked disabled>
+          <span class="cairn-check__box"></span>
+          React · TypeScript · Tailwind CSS
+        </label>
+        <label class="cairn-check">
+          <input type="checkbox" checked disabled>
+          <span class="cairn-check__box"></span>
+          Git · Docker · LangFuse
+        </label>
+        <label class="cairn-check">
+          <input type="checkbox" checked disabled>
+          <span class="cairn-check__box"></span>
+          C/C++ · SQL · 数据结构与算法
+        </label>
+        <label class="cairn-check">
+          <input type="checkbox" checked disabled>
+          <span class="cairn-check__box"></span>
+          CET-4/6 · 英文技术文档无障碍阅读
+        </label>
+      </div>
+      <div class="cta-row">
+        <a class="cta" href="#s2">
+          See Projects
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h10M6 1l5 5-5 5"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== s2: PROJECT-1 (Exam Assist) ===== -->
+  <section id="s2">
+    <div class="text-card right">
+      <div class="h-line"></div>
+      <div class="tag">02 — Featured Project · 2026.07-08 · 独立开发</div>
+      <h2>EXAM<br>ASSIST</h2>
+      <p class="body-text">
+        <strong>期末复习智能体</strong> — 基于 RAG + Agent 的智能学习平台，覆盖 8 门真实课程课件。
+        用户上传 PDF/Word/PPT 课件后，系统自动完成文档解析→向量化入库→语义检索全流程。
+        Agent 自主判断用户意图（检索/出题/计算/对比），从固定流水线升级为自主决策循环。
+        支持 4 种题型自动出题与评分、多轮对话记忆、错题本 FSRS-6 间隔重复复习。
+      </p>
+      <div class="tech-tags">
+        <span class="tech-badge">DeepSeek API</span>
+        <span class="tech-badge">LangChain</span>
+        <span class="tech-badge">LangGraph</span>
+        <span class="tech-badge">BGE</span>
+        <span class="tech-badge">Chroma</span>
+        <span class="tech-badge">BM25</span>
+        <span class="tech-badge">FSRS-6</span>
+        <span class="tech-badge">FastAPI</span>
+      </div>
+      <div class="stat-row" style="justify-content: flex-end">
+        <div class="stat">
+          <span class="stat-num count-up" data-end="97.5" data-decimals="1">0</span><span class="stat-num-suffix">%</span>
+          <span class="stat-label">检索精度</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num count-up" data-end="81">0</span><span class="stat-num-suffix">%</span>
+          <span class="stat-label">Token 节省</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num count-up" data-end="5">0</span><span class="stat-num-suffix">/5</span>
+          <span class="stat-label">工具测试</span>
+        </div>
+      </div>
+      <div class="cta-row">
+        <a class="cta-back" href="#s1">
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 6H1M6 11L1 6l5-5"/></svg>
+          Back
+        </a>
+        <button class="cta cta-view" data-lightbox-src="images/exam-landing.png">
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="5.5" cy="5.5" r="3.5"/><path d="M8 8l3 3"/></svg>
+          查看大图
+        </button>
+        <a class="cta" href="#s3">
+          Next Project
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h10M6 1l5 5-5 5"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== s3: PROJECT-2 (健小将) ===== -->
+  <section id="s3">
+    <div class="text-card">
+      <div class="h-line"></div>
+      <div class="tag">03 — Project · 2025.10-2026.05 · 应用端负责人</div>
+      <h2>AI<br>FITNESS<br>COACH</h2>
+      <p class="body-text">
+        <strong>健小将</strong> — AI 智能健身教练 Android APP，已交付功能齐全的可用版本。
+        通过摄像头实时捕捉人体姿态，与标准动作骨骼叠加对比（绿色=标准/红色=需调整），
+        即时语音纠错反馈，训练结束后由大模型生成雷达图评分和个性化点评。
+        支持三种训练模式（八段锦养生操/深蹲力量训练/自定义动作上传）和三种语音风格切换。
+      </p>
+      <div class="tech-tags">
+        <span class="tech-badge">Python</span>
+        <span class="tech-badge">豆包大模型</span>
+        <span class="tech-badge">TTS</span>
+        <span class="tech-badge">Android Studio</span>
+        <span class="tech-badge">MediaPipe</span>
+        <span class="tech-badge">姿态识别</span>
+      </div>
+      <div class="stat-row">
+        <div class="stat">
+          <span class="stat-num count-up" data-end="3">0</span>
+          <span class="stat-label">训练模式</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num count-up" data-end="3">0</span>
+          <span class="stat-label">语音风格</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num count-up" data-end="1">0</span>
+          <span class="stat-label">已交付</span>
+        </div>
+      </div>
+      <div class="cta-row">
+        <a class="cta-back" href="#s2">
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 6H1M6 11L1 6l5-5"/></svg>
+          Back
+        </a>
+        <button class="cta cta-view" data-lightbox-src="images/app-screenshot.jpg">
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="5.5" cy="5.5" r="3.5"/><path d="M8 8l3 3"/></svg>
+          查看大图
+        </button>
+        <a class="cta" href="#s4">
+          Experience
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h10M6 1l5 5-5 5"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== s4: EXPERIENCE ===== -->
+  <section id="s4">
+    <div class="text-card right">
+      <div class="h-line"></div>
+      <div class="tag">04 — Internship & Awards</div>
+      <h2>JOURNEY<br>&<br>HONORS</h2>
+
+      <!-- Internship -->
+      <p class="body-text" style="margin-top: 0.75rem;">
+        <strong style="color: var(--accent);">奇安信科技集团</strong> · 渗透测试/攻防实战实习生<br>
+        <span style="color: var(--muted);">2024.06 - 2025.07 · 一年一个月</span><br>
+        系统学习常见漏洞类型及渗透测试方法论，掌握 OWASP Top10 漏洞原理与利用方式；
+        参与 CTF 拔旗实践及 AWD 攻防实践，积累真实对抗环境下的实战经验；
+        培养了安全思维和漏洞挖掘能力，能独立完成基础渗透测试任务。
+      </p>
+
+      <!-- Awards -->
+      <p class="body-text">
+        <strong style="color: var(--accent);">竞赛获奖</strong><br>
+        🏆 2025 中国国际大学生创新创业大赛 院级一等奖<br>
+        🏆 第十九届（2026）中国大学生计算机设计大赛 河南省二等奖<br>
+        🏆 多次院级/校级演讲比赛获奖（表达能力 + PPT 制作能力）
+      </p>
+
+      <!-- Education -->
+      <p class="body-text">
+        <strong style="color: var(--accent);">教育背景</strong><br>
+        郑州大学（211）· 网络空间安全学院 · 物联网工程<br>
+        <span style="color: var(--muted);">2023.09 - 2027.06 · 本科</span><br>
+        主修课程：Python 程序设计、C/C++ 程序设计、SQL 数据库、人工智能导论、数据结构与算法、操作系统。
+        具备独立开发能力，善于将课堂知识转化为实际项目。
+      </p>
+
+      <div class="cta-row">
+        <a class="cta-back" href="#s3">
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 6H1M6 11L1 6l5-5"/></svg>
+          Back
+        </a>
+        <button class="cta cta-view" data-lightbox-src="images/cert-mechanical.jpg">
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="5.5" cy="5.5" r="3.5"/><path d="M8 8l3 3"/></svg>
+          查看证书一
+        </button>
+        <button class="cta cta-view" data-lightbox-src="images/cert-network.jpg">
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="5.5" cy="5.5" r="3.5"/><path d="M8 8l3 3"/></svg>
+          查看证书二
+        </button>
+        <a class="cta" href="#s5">
+          Contact Me
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h10M6 1l5 5-5 5"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== s5: CONTACT ===== -->
+  <section id="s5">
+    <div class="text-card center">
+      <div class="h-line"></div>
+      <div class="tag">05 — Get In Touch</div>
+      <h2>LET'S<br>CONNECT</h2>
+      <p class="body-text">
+        2027 届应届生，正在寻找 AI 应用开发 / AI产品 / 智能体开发相关岗位。欢迎随时联系我！
+      </p>
+
+      <!-- Contact Info -->
+      <div class="contact-info">
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>1842698693@qq.com</span>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>15538078258</span>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span>github.com/1221-ni</span>
+        </div>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="cta-row" style="justify-content: center; margin-top: 1.75rem;">
+        <a class="cta" href="resume.pdf" download style="background: var(--accent); color: var(--bg);">
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 1v8M2 6l4 4 4-4"/></svg>
+          下载简历 PDF
+        </a>
+        <a class="cta" href="mailto:1842698693@qq.com">
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h10M6 1l5 5-5 5"/></svg>
+          发送邮件
+        </a>
+      </div>
+      <p class="body-text" style="text-align: center; margin-top: 1rem; font-size: 0.58rem; color: var(--muted);">
+        郑州 · 随时到岗 · Open to Work
+      </p>
+    </div>
+  </section>
+
+</div><!-- /#scroll_container -->
+
+<script src="app.js"></script>
+</body>
 </html>
